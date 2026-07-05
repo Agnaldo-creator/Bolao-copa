@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bolão Brasil x Noruega</title>
+  <meta name="description" content="Participe do bolão entre amigos - Brasil x Noruega.">
+  <style>
+    :root{
+      --green:#009c3b;
+      --dark-green:#007d2f;
+      --blue:#012169;
+      --card-bg:#ffffff;
+      --muted:#666;
+      --accent:#004aad;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Arial,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+      background:linear-gradient(135deg,var(--green),var(--blue));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    .container{
+      width:100%;
+      max-width:520px;
+      background:var(--card-bg);
+      padding:24px;
+      border-radius:14px;
+      box-shadow:0 8px 30px rgba(0,0,0,.28);
+      box-sizing:border-box;
+    }
+
+    header h1{
+      margin:0;
+      text-align:center;
+      color:var(--green);
+      font-size:20px;
+    }
+
+    .jogo{
+      text-align:center;
+      font-size:20px;
+      margin:12px 0;
+    }
+
+    .info{
+      background:#fff8d6;
+      padding:10px;
+      border-radius:10px;
+      text-align:center;
+      font-weight:700;
+      margin-bottom:16px;
+      font-size:14px;
+    }
+
+    form label{
+      display:block;
+      margin-top:12px;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:10px;
+      border:1px solid #d0d0d0;
+      border-radius:8px;
+      margin-top:6px;
+      font-size:15px;
+      box-sizing:border-box;
+      background:#fff;
+      color:#111;
+    }
+
+    textarea{resize:vertical; min-height:96px;}
+
+    .pix{
+      margin-top:16px;
+      background:#eef7ff;
+      padding:14px;
+      border-radius:10px;
+      text-align:center;
+    }
+
+    .pix b{
+      display:block;
+      margin-top:6px;
+      font-size:18px;
+      color:var(--accent);
+    }
+
+    .actions{
+      display:grid;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      background:var(--green);
+      color:white;
+      font-size:16px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    button.secondary{
+      background:var(--dark-green);
+    }
+
+    button.copy-btn{
+      display:inline-block;
+      padding:10px 12px;
+      background:#fff;
+      color:var(--accent);
+      border:1px solid #cfe6ff;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    button.copy-btn[aria-pressed="true"]{
+      background:#dff0ff;
+    }
+
+    .feedback{
+      margin-top:12px;
+      font-size:14px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:24px;
+      background:rgba(0,0,0,.85);
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      font-size:14px;
+      display:none;
+      z-index:9999;
+    }
+
+    .toast.show{display:block; animation:fade 1s ease-in-out;}
+    @keyframes fade{from{opacity:0; transform:translateX(-50%) translateY(8px)} to{opacity:1; transform:translateX(-50%) translateY(0)}}
+
+    footer{
+      text-align:center;
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (prefers-reduced-motion:reduce){ *{animation:none!important} }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <header>
+      <h1>🏆 BOLÃO ENTRE AMIGOS</h1>
+    </header>
+
+    <p class="jogo" aria-hidden="false">🇧🇷 Brasil ⚽ Noruega 🇳🇴</p>
+
+    <div class="info" aria-live="polite">
+      📅 Hoje - 05/07<br>
+      💰 Valor da aposta: <strong>R$ 10,00</strong>
+    </div>
+
+    <form id="bolaoForm" novalidate>
+      <label for="nome">👤 Seu Nome</label>
+      <input id="nome" name="nome" type="text" placeholder="Digite seu nome" autocomplete="name" required>
+
+      <label for="palpite">⚽ Seu Palpite</label>
+      <input id="palpite" name="palpite" type="text" placeholder="Ex.: Brasil 2 x 1 Noruega" aria-describedby="palpiteHelp" required>
+      <div id="palpiteHelp" class="feedback">Formato sugerido: "TimeA 2 x 1 TimeB". Use números reais.</div>
+
+      <label for="opiniao">💬 Sua Opinião</label>
+      <textarea id="opiniao" name="opiniao" rows="4" placeholder="Deixe sua opinião sobre o jogo"></textarea>
+
+      <div class="pix" aria-labelledby="pixTitle">
+        <h3 id="pixTitle">💳 PAGAMENTO VIA PIX</h3>
+        <p>Chave PIX</p>
+        <b id="pixKey">70787522600</b>
+        <div style="margin-top:10px;">
+          <button type="button" class="copy-btn" id="copyPixBtn" aria-pressed="false" aria-label="Copiar chave PIX">
+            📋 Copiar Chave PIX
+          </button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submitBtn">✅ Enviar Palpite</button>
+        <button type="button" class="secondary" id="limparBtn">✖️ Limpar</button>
+      </div>
+
+      <div id="formMessage" class="feedback" role="status" aria-live="polite"></div>
+    </form>
+
+    <footer>
+      Boa sorte a todos! 🍀⚽
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <script>
+    (function(){
+      const PIX_KEY = document.getElementById('pixKey').textContent.trim();
+      const copyBtn = document.getElementById('copyPixBtn');
+      const toast = document.getElementById('toast');
+      const form = document.getElementById('bolaoForm');
+      const formMessage = document.getElementById('formMessage');
+      const limparBtn = document.getElementById('limparBtn');
+
+      function showToast(msg, ms = 2500){
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(()=> toast.classList.remove('show'), ms);
+      }
+
+      async function copiarPIX(){
+        // try navigator.clipboard, fallback to older method
+        try{
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            await navigator.clipboard.writeText(PIX_KEY);
+            copyBtn.setAttribute('aria-pressed','true');
+            showToast('Chave PIX copiada!');
+            setTimeout(()=> copyBtn.setAttribute('aria-pressed','false'), 1400);
+          } else {
+            // fallback: create temporary textarea
+            const el = document.createElement('textarea');
+            el.value = PIX_KEY;
+            el.setAttribute('readonly','');
+            el.style.position = 'absolute';
+            el.style.left = '-9999px';
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast('Chave PIX copiada!');
+          }
+        } catch(err){
+          console.error('copy failed', err);
+          showToast('Não foi possível copiar automaticamente. Copie manualmente.');
+        }
+      }
+
+      copyBtn.addEventListener('click', copiarPIX);
+
+      // Basic palpite validation: ensure contains "x" (case-insensitive) and at least one digit
+      function validatePalpite(text){
+        if (!text) return false;
+        const hasX = /[x×]/i.test(text);
+        const hasDigit = /\d/.test(text);
+        return hasX && hasDigit;
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        formMessage.textContent = '';
+        const nome = form.nome.value.trim();
+        const palpite = form.palpite.value.trim();
+
+        if (!nome){
+          formMessage.textContent = 'Por favor, informe seu nome.';
+          form.nome.focus();
+          return;
+        }
+        if (!validatePalpite(palpite)){
+          formMessage.textContent = 'Palpite inválido. Use o formato: "TimeA 2 x 1 TimeB".';
+          form.palpite.focus();
+          return;
+        }
+
+        // Simular envio: mostrar resumo e limpar campos
+        formMessage.textContent = 'Palpite enviado com sucesso! Obrigado, ' + nome + '.';
+        showToast('Palpite registrado ✔️', 2000);
+
+        // Aqui você pode enviar os dados via fetch para um endpoint se desejar.
+        // Exemplo:
+        // fetch('/api/palpite', {method:'POST', body: JSON.stringify({nome, palpite, opiniao: form.opiniao.value})})
+
+        // Limpar apenas alguns campos (manter PIX visível)
+        form.reset();
+      });
+
+      limparBtn.addEventListener('click', function(){
+        form.reset();
+        formMessage.textContent = '';
+      });
+    })();
+  </script>
+</body>
+</html>
